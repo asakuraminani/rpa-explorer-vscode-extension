@@ -1,0 +1,229 @@
+{
+  "name": "renpy-archive-explorer",
+  "displayName": "Ren'Py Archive Explorer",
+  "description": "Browse Ren'Py .rpa archives, preview decompiled .rpyc scripts, inspect images, audio, and video, and export files directly inside VS Code.",
+  "version": "0.0.73",
+  "publisher": "AsakuraMinami",
+  "icon": "media/icon.png",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/asakuraminani/rpa-explorer-vscode-extension"
+  },
+  "homepage": "https://github.com/asakuraminani/rpa-explorer-vscode-extension",
+  "bugs": {
+    "url": "https://github.com/asakuraminani/rpa-explorer-vscode-extension/issues"
+  },
+  "keywords": [
+    "renpy",
+    "ren'py",
+    "rpa",
+    "rpyc",
+    "rpaexplorer",
+    "archive",
+    "visual novel"
+  ],
+  "categories": [
+    "Other"
+  ],
+  "galleryBanner": {
+    "color": "#1f2430",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.113.0"
+  },
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:rpaexplorer.openRpaInExplorer",
+    "onCommand:rpaexplorer.refreshRpaInBrowser",
+    "onCommand:rpaexplorer.removeRpaFromBrowser",
+    "onCommand:rpaexplorer.exportRpaArchive",
+    "onCommand:rpaexplorer.exportRpaEntry",
+    "onCommand:rpaexplorer.exportRpaDirectory",
+    "onCommand:rpaexplorer.exportRpycAsRpy",
+    "onCustomEditor:rpaexplorer.rpaPreview",
+    "onCustomEditor:rpaexplorer.rpycPreview",
+    "onFileSystem:rpa"
+  ],
+  "main": "./src/extension.js",
+  "scripts": {
+    "test": "echo \"No tests yet\""
+  },
+  "contributes": {
+    "views": {
+      "explorer": [
+        {
+          "id": "unrpyc.explorerArchives",
+          "name": "Ren'Py Archives"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "rpaexplorer.openRpaInExplorer",
+        "title": "Open RPA Archive"
+      },
+      {
+        "command": "rpaexplorer.refreshRpaInBrowser",
+        "title": "Refresh",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "rpaexplorer.removeRpaFromBrowser",
+        "title": "Remove",
+        "icon": "$(close)"
+      },
+      {
+        "command": "rpaexplorer.exportRpaArchive",
+        "title": "Export"
+      },
+      {
+        "command": "rpaexplorer.exportRpaEntry",
+        "title": "Export File"
+      },
+      {
+        "command": "rpaexplorer.exportRpaDirectory",
+        "title": "Export Directory"
+      },
+      {
+        "command": "rpaexplorer.exportRpycAsRpy",
+        "title": "Export as RPY"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "rpaexplorer.exportRpaArchive",
+          "when": "resourceScheme == file && resourceExtname == .rpa",
+          "group": "navigation@2"
+        },
+        {
+          "command": "rpaexplorer.exportRpycAsRpy",
+          "when": "resourceScheme == file && resourceExtname == .rpyc",
+          "group": "navigation@3"
+        },
+        {
+          "command": "rpaexplorer.exportRpaEntry",
+          "when": "resourceScheme == rpa && explorerResourceIsFolder == false",
+          "group": "navigation@4"
+        },
+        {
+          "command": "rpaexplorer.exportRpycAsRpy",
+          "when": "resourceScheme == rpa && resourceExtname == .rpyc && explorerResourceIsFolder == false",
+          "group": "navigation@5"
+        },
+        {
+          "command": "rpaexplorer.exportRpaDirectory",
+          "when": "resourceScheme == rpa && explorerResourceIsFolder == true",
+          "group": "navigation@3"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "rpaexplorer.refreshRpaInBrowser",
+          "when": "view == unrpyc.explorerArchives && viewItem == rpaArchiveRoot",
+          "group": "inline@1"
+        },
+        {
+          "command": "rpaexplorer.removeRpaFromBrowser",
+          "when": "view == unrpyc.explorerArchives && viewItem == rpaArchiveRoot",
+          "group": "inline@2"
+        },
+        {
+          "command": "rpaexplorer.removeRpaFromBrowser",
+          "when": "view == unrpyc.explorerArchives && viewItem == rpaArchiveRoot",
+          "group": "navigation"
+        },
+        {
+          "command": "rpaexplorer.exportRpaArchive",
+          "when": "view == unrpyc.explorerArchives && viewItem == rpaArchiveRoot",
+          "group": "navigation@1"
+        },
+        {
+          "command": "rpaexplorer.exportRpaDirectory",
+          "when": "view == unrpyc.explorerArchives && viewItem == rpaDirectory",
+          "group": "navigation@2"
+        },
+        {
+          "command": "rpaexplorer.exportRpaEntry",
+          "when": "view == unrpyc.explorerArchives && (viewItem == rpaFile || viewItem == rpaRpycFile)",
+          "group": "navigation@2"
+        },
+        {
+          "command": "rpaexplorer.exportRpycAsRpy",
+          "when": "view == unrpyc.explorerArchives && viewItem == rpaRpycFile",
+          "group": "navigation@3"
+        }
+      ]
+    },
+    "customEditors": [
+      {
+        "viewType": "rpaexplorer.rpaPreview",
+        "displayName": "RPA Archive Viewer",
+        "selector": [
+          {
+            "filenamePattern": "*.rpa"
+          }
+        ],
+        "priority": "default"
+      },
+      {
+        "viewType": "rpaexplorer.rpycPreview",
+        "displayName": "RPYC Decompiled Preview",
+        "selector": [
+          {
+            "filenamePattern": "*.rpyc"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "configuration": {
+      "title": "Ren'Py Archive Explorer",
+      "properties": {
+        "rpaexplorer.persistArchiveList": {
+          "type": "boolean",
+          "default": false,
+          "description": "Keep RPA Archives roots in the list across VS Code restarts and restore them globally."
+        },
+        "rpaexplorer.scriptLanguageMode": {
+          "type": "string",
+          "default": "Auto",
+          "enum": [
+            "Auto",
+            "Plain Text",
+            "Python",
+            "Ren'Py"
+          ],
+          "enumDescriptions": [
+            "Prefer Ren'Py, then Python, then plain text.",
+            "Always use plain text.",
+            "Always use Python.",
+            "Prefer Ren'Py highlighting with fallback to Python or plain text."
+          ],
+          "description": "Language mode for .rpy and .rpyc content. Auto prefers Ren'Py, then Python, then plain text."
+        },
+        "rpaexplorer.openTextPreviewInNewTab": {
+          "type": "boolean",
+          "default": false,
+          "description": "Always open .rpy and .rpyc previews in a new pinned tab instead of a preview tab."
+        },
+        "rpaexplorer.openWebviewPreviewInNewTab": {
+          "type": "boolean",
+          "default": false,
+          "description": "Always open image, audio, and video previews in a new tab instead of reusing an existing preview tab."
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "fflate": "^0.8.2",
+    "file-type": "^21.3.4",
+    "pickleparser": "^0.2.1",
+    "unrpyc-pure": "^1.0.3"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.7.1"
+  }
+}
